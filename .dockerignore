@@ -1,0 +1,13 @@
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.log
+*.pt
+*.tar.gz
+cifar-10-batches-bin/
+.DS_Store
+
+*.zip
+.env*
+.git/
