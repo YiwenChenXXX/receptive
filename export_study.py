@@ -1,0 +1,49 @@
+"""Generate the portable study from saved runs and six test images."""
+import json
+from pathlib import Path
+from core import data, inputs, network, inspect_maps, np, torch
+
+ids = [541, 3646, 8791, 8803, 1538, 3892]
+study = {}
+for key in ['res20', 'vgg']:
+    run = np.load(key+'.npz')
+    rows = [run['ids'].tolist().index(i) for i in ids]
+    x = inputs(ids)
+    model = network(key)
+    device="mps" if torch.backends.mps.is_available() else "cpu"
+    model.to(device)
+    parts=[]
+    for row in rows:
+        start=row//64*64
+        _,maps,_=inspect_maps(model,inputs(run["ids"][start:start+64]).to(device))
+        parts.append(list(maps.values())[-1][row-start].detach().cpu().flatten().numpy())
+    model.cpu()
+    scores=np.stack(parts)
+    rng = np.random.default_rng(73)
+    shifts = np.random.default_rng(95)
+    samples = []
+    # Recover random rankings in the same batch order as experiment.py.
+    for i in range(0,len(run['ids']),64):
+        n = min(64,len(run['ids'])-i)
+        ties = rng.random((n,1024))
+        random = rng.random((n,1024)).argsort(1)
+        offsets = shifts.integers(32,size=(n,2))
+        for j,row in enumerate(rows):
+            k = row-i
+            if not 0 <= k < n: continue
+            rank = np.lexsort((ties[k], -scores[j])).argsort()
+            shift = np.roll(rank.reshape(32,32), offsets[k], (0,1)).ravel()
+            masks = np.stack([rank,random[k],shift])[:,None,:] < np.array([102,205,307,410,512])[None,:,None]
+            with torch.no_grad():
+                pred = model(x[j]*torch.tensor(~masks.reshape(-1,1,32,32))).softmax(1).numpy()
+            err = np.abs(pred-run['p'][row,1:]).max()
+            print(key,ids[j],err)
+            assert err < .002
+            target = int(run["p"][row,0].argmax())
+            samples.append(dict(id=ids[j],y=int(data[ids[j],0]),rgb=data[ids[j],1:].tolist(),target=target,
+                prob=run['p'][row,:,target].tolist(),ranks=[rank.tolist(),random[k].tolist(),shift.tolist()]))
+    stats = json.loads(Path('results.json').read_text())[key]
+    assert len(stats['cases'])==1000
+    study[key] = dict(samples=sorted(samples,key=lambda s:ids.index(s['id'])),stats=[stats['accuracy'],stats['shiftAcc']])
+Path('docs').mkdir(exist_ok=True)
+Path('docs/index.html').write_text(Path('study.template.html').read_text().replace('STUDY_DATA', json.dumps(study)))

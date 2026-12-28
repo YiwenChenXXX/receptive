@@ -1,0 +1,19 @@
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.log
+*.pt
+*.tar.gz
+cifar-10-batches-bin/
+.DS_Store
+*.zip
+check.py
+
+# Local secrets and editor settings
+.env
+.env.*
+*.pem
+*.key
+.idea/
+.vscode/
