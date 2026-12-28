@@ -1,20 +1,30 @@
 # Receptive · A masking experiment in CNN interpretability
 
-**[Interactive study](docs/index.html)** (download and open in a browser) · [Experiment report](REPORT.md) · [Local studio](#local-demo)
+**[Interactive study](docs/index.html)** (download and open in a browser) · [Experiment report](docs/report.md) · [Local studio](#local-demo)
 
 I wanted to know whether a classifier depends on the pixels Grad-CAM highlights. My first comparison gave an unexpected result. Scattering a mask across the image hurt accuracy more than deleting the highlights. What happens if the mask keeps its shape and only changes location?
 
 On 1,000 CIFAR-10 images with 30% masked, ResNet-20 lost **29.2 percentage points** more accuracy under Grad-CAM masking than under circular shifts (paired 95% CI 25.6 to 32.8). For VGG-11 BN the gap was **0.2 points** (−3.2 to 3.7). I added this control after the first experiment, so these results are exploratory.
 
-![Four masks on one image, followed by the accuracy comparison](Study.png)
+![Four masks on one image, followed by the accuracy comparison](docs/images/Study.png)
 
 ## Two ways to explore
 
 The [portable study](docs/index.html) contains six examples from the test set, both models’ saved predictions and the aggregate curves. Switch the control and download the estimates as CSV. No server is needed. The docs folder is self-contained for static hosting.
 
-The [full studio](Studio.png) runs PyTorch locally for image uploads, class-specific explanations, feature maps and error analysis. Only Grad-CAM was evaluated in the batch study.
+The [full studio](docs/images/Studio.png) runs PyTorch locally for image uploads, class-specific explanations, feature maps and error analysis. Only Grad-CAM was evaluated in the batch study.
 
-To rebuild the portable page from the original 1,000-image run, use `python export_study.py` after setup. The exporter checks reconstructed masks against the stored probabilities and stops on a mismatch. Small hardware-dependent differences can affect which pixels tie. Run `npm run build` again to update the local copy, then `node preview.mjs` with the server running to test both entry points.
+To rebuild the portable page from the original 1,000-image run, use `python -m scripts.export_study` after setup. The exporter checks reconstructed masks against the stored probabilities and stops on a mismatch. Small hardware-dependent differences can affect which pixels tie. Run `npm run build` again to update the local copy, then `node tests/preview.mjs` with the server running to test both entry points.
+
+## Where to start
+
+| Question | Files |
+| --- | --- |
+| How are explanations computed? | [Attribution methods](backend/attribution.py) and [inference](backend/inference.py) |
+| How are the masks compared? | [Evaluation](experiments/evaluate.py) and [paired bootstrap](experiments/statistics.py) |
+| Can I inspect the data? | [Saved predictions and summary](results/) |
+| How does the studio work? | [React interface](frontend/) and [FastAPI routes](backend/api.py) |
+| How do I check the implementation? | [Tests](tests/) |
 
 ## Local demo
 
@@ -23,14 +33,14 @@ Use Python 3.14 and Node 24+ from this folder.
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r lock.txt
-python prepare.py
+python -m pip install -r requirements/lock.txt
+python -m scripts.prepare
 npm ci
 npm run build
-python -m uvicorn app:app --port 8765
+python -m uvicorn backend.api:app --port 8765
 ```
 
-Open http://127.0.0.1:8765/ and stop with Ctrl+C. The app uses CPU inference. The Mac environment is pinned in lock.txt. For other platforms use requirements.txt with compatible PyTorch and Torchvision builds. The Dockerfile provides a CPU alternative via `docker build -t receptive .` and `docker run --rm -p 127.0.0.1:8765:8765 receptive`. The container has not been validated locally. This is a local research demo. Apply request size limits and rate limiting before public exposure.
+After setup, macOS users can also double-click [Start.command](scripts/Start.command). Open http://127.0.0.1:8765/ and stop with Ctrl+C. The app uses CPU inference. The Mac environment is pinned in requirements/lock.txt. For other platforms use requirements/requirements.txt with compatible PyTorch and Torchvision builds. The Dockerfile provides a CPU alternative via `docker build -t receptive .` and `docker run --rm -p 127.0.0.1:8765:8765 receptive`. The container has not been validated locally. This is a local research demo. Apply request size limits and rate limiting before public exposure.
 
 ## Walkthrough
 
@@ -43,9 +53,10 @@ Open http://127.0.0.1:8765/ and stop with Ctrl+C. The app uses CPU inference. Th
 ## Reproduce and test
 
 ```sh
-python experiment.py 1000
-python summary.py
-python verify.py
+python -m experiments.evaluate 1000
+python -m experiments.statistics
+python -m tests.verify
+python -m unittest discover
 npm run check
 npm test
 ```
@@ -56,4 +67,4 @@ Each NPZ contains test indices (ids), ground truth (y) and probabilities (p) in 
 
 ## Provenance
 
-[CIFAR-10 binary dataset](https://www.cs.toronto.edu/~kriz/cifar.html) by Krizhevsky, Nair and Hinton. [Pretrained weights](https://github.com/chenyaofo/pytorch-cifar-models) by Yaofo Chen. prepare.py checks the downloaded files. Weights and full dataset archives are excluded. The study and screenshots include selected CIFAR-10 examples. Architectures use Torchvision building blocks. Attribution follows [Selvaraju et al., Grad-CAM](https://arxiv.org/abs/1610.02391).
+[CIFAR-10 binary dataset](https://www.cs.toronto.edu/~kriz/cifar.html) by Krizhevsky, Nair and Hinton. [Pretrained weights](https://github.com/chenyaofo/pytorch-cifar-models) by Yaofo Chen. scripts/prepare.py checks the downloaded files. Weights and full dataset archives are excluded. The study and screenshots include selected CIFAR-10 examples. Architectures use Torchvision building blocks. Attribution follows [Selvaraju et al., Grad-CAM](https://arxiv.org/abs/1610.02391).

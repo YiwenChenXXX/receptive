@@ -12,8 +12,8 @@
     "prettier": "^3.10.3"
   },
   "scripts": {
-    "build": "vite build && cp docs/index.html dist/study.html",
-    "test": "node smoke.mjs",
-    "check": "tsc --noEmit --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 main.tsx styles.d.ts"
+    "build": "vite build frontend --outDir ../dist --emptyOutDir && cp docs/index.html dist/study.html",
+    "test": "node tests/smoke.mjs && node tests/preview.mjs",
+    "check": "tsc --noEmit --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 frontend/main.tsx frontend/styles.d.ts"
   }
 }

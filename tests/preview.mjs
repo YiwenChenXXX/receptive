@@ -10,7 +10,8 @@ try {
   page.on("pageerror", console.error);
   await page.goto(pathToFileURL("docs/index.html").href);
   await page.locator("figure").first().waitFor();
-  await page.screenshot({ path: "Study.png", fullPage: true });
+  if (process.env.SCREENSHOTS)
+    await page.screenshot({ path: "docs/images/Study.png", fullPage: true });
   for (const k of ["vgg", "res20"]) {
     await page.selectOption("#model", k);
     for (const b of await page.locator("nav button").all()) {
