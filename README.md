@@ -73,4 +73,4 @@ Each NPZ contains test indices (ids), ground truth (y) and probabilities (p) in 
 
 ## Publishing the demo
 
-The public site serves `receptive/index.html` from the separate `YiwenChenXXX.github.io` repository. After regenerating the study, copy only `docs/index.html` to that path and push the portfolio change. Once Pages finishes deploying, run `npm run check:live` to compare the public response with this checkout and exercise the interactive controls in Chrome.
+GitHub Pages publishes the `/docs` folder on this repository’s `main` branch. Edit `frontend/study.template.html`, run `python -m scripts.export_study`, and commit the regenerated `docs/index.html` with the template. Push to `main` and wait for Pages to finish. Run `npm run check:live` to verify the public HTML and interactive controls. The portfolio links directly to this site.
