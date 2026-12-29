@@ -6,11 +6,13 @@ I wanted to know whether a classifier depends on the pixels Grad-CAM highlights.
 
 On 1,000 CIFAR-10 images with 30% masked, ResNet-20 lost **29.2 percentage points** more accuracy under Grad-CAM masking than under circular shifts (paired 95% CI 25.6 to 32.8). For VGG-11 BN the gap was **0.2 points** (−3.2 to 3.7). I added this control after the first experiment, so these results are exploratory.
 
-![Four masks on one image, followed by the accuracy comparison](docs/images/Study.png)
+![Overview with the Grad-CAM reveal slider and paired accuracy intervals](docs/images/Overview.png)
+
+[View the complete experiment](docs/images/Study.png)
 
 ## Two ways to explore
 
-The [portable study](docs/index.html) contains six examples from the test set, both models’ saved predictions and the aggregate curves. Switch the control and download the estimates as CSV. No server is needed. The docs folder is self-contained for static hosting.
+Drag the slider across the opening image to compare the original with Grad-CAM. Use the arrows to switch examples. The [portable study](docs/index.html) contains six examples from the test set, both models’ saved predictions and the aggregate curves. Switch the control and download the estimates as CSV. No server is needed. The docs folder is self-contained for static hosting.
 
 The [full studio](docs/images/Studio.png) runs PyTorch locally for image uploads, class-specific explanations, feature maps and error analysis. Only Grad-CAM was evaluated in the batch study.
 

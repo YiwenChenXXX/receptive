@@ -31,7 +31,7 @@ for key in ["res20", "vgg"]:
     rng = np.random.default_rng(73)
     shifts = np.random.default_rng(95)
     samples = []
-    # Recover random rankings in the same batch order as experiment.py.
+    # Recover random rankings in the same batch order as experiments/evaluate.py.
     for i in range(0, len(run["ids"]), 64):
         n = min(64, len(run["ids"]) - i)
         ties = rng.random((n, 1024))
@@ -60,6 +60,9 @@ for key in ["res20", "vgg"]:
             samples.append(
                 dict(
                     id=ids[j],
+                    heat=np.rint(255 * scores[j] / max(scores[j].max(), 1e-12))
+                    .astype(np.uint8)
+                    .tolist(),
                     y=int(data[ids[j], 0]),
                     rgb=data[ids[j], 1:].tolist(),
                     target=target,
@@ -75,5 +78,7 @@ for key in ["res20", "vgg"]:
     )
 Path("docs").mkdir(exist_ok=True)
 Path("docs/index.html").write_text(
-    Path("frontend/study.template.html").read_text().replace("STUDY_DATA", json.dumps(study))
+    Path("frontend/study.template.html")
+    .read_text()
+    .replace("STUDY_DATA", json.dumps(study))
 )

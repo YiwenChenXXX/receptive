@@ -60,13 +60,6 @@
       letter-spacing: -0.047em;
       margin: 0;
     }
-    .intro {
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 6%;
-      align-items: end;
-      margin: 44px 0 36px;
-    }
     p {
       margin: 0;
       color: #535552;
@@ -232,6 +225,315 @@
         width: 125px;
       }
     }
+
+    body {
+      width: min(1150px, 90%);
+      color: #18201e;
+      background: #faf9f5;
+    }
+    header {
+      padding: 21px 0;
+      gap: 24px;
+    }
+    header a {
+      text-decoration: none;
+      color: #404742;
+      font-size: 14px;
+    }
+    header a:hover,
+    .jump:hover {
+      text-decoration: underline;
+    }
+    header b {
+      margin-right: auto;
+    }
+    header svg {
+      margin-top: -4px;
+    }
+    #studio {
+      color: #2449c1;
+    }
+    .intro {
+      display: grid;
+      grid-template-columns: 1.13fr 1fr;
+      align-items: center;
+      gap: 6%;
+      margin: clamp(34px, 4.5vw, 70px) 0;
+    }
+    h1 {
+      font:
+        normal clamp(58px, 7.4vw, 98px)/0.97 Georgia,
+        serif;
+      letter-spacing: -0.06em;
+      margin: 26px 0;
+    }
+    h1 i {
+      color: #2147b3;
+      font-weight: 400;
+    }
+    .kicker {
+      font:
+        12px Menlo,
+        monospace;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #3456b8;
+    }
+    .intro p {
+      font-size: clamp(17px, 1.45vw, 20px);
+      line-height: 1.5;
+      max-width: 46ch;
+    }
+    .byline {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 28px;
+      font-size: 14px;
+    }
+    .jump {
+      font-weight: 500;
+      text-decoration: none;
+      border-left: 1px solid #c7c7bd;
+      padding-left: 18px;
+    }
+    .plate {
+      max-width: 470px;
+      width: 100%;
+      justify-self: end;
+    }
+    .compare {
+      position: relative;
+      aspect-ratio: 1;
+      --cut: 46%;
+      background: #e0dfd9;
+      isolation: isolate;
+    }
+    .compare canvas,
+    .compare input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+    .compare canvas {
+      image-rendering: pixelated;
+    }
+    .compare canvas + canvas {
+      clip-path: inset(0 0 0 var(--cut));
+    }
+    .compare input {
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 4;
+      touch-action: pan-y;
+    }
+    .compare:focus-within {
+      outline: 2px solid #2449c1;
+      outline-offset: 4px;
+    }
+    .rule {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      left: var(--cut);
+      background: white;
+      transform: translateX(-50%);
+    }
+    .rule:after {
+      content: "↔";
+      color: #141b21;
+      background: #fff;
+      width: 38px;
+      height: 38px;
+      text-align: center;
+      border-radius: 50%;
+      font: 22px/38px Arial;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 1px 6px #0002;
+    }
+    .plate-top,
+    .plate-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font:
+        12px Menlo,
+        monospace;
+      color: #515853;
+    }
+    .plate-top {
+      margin-bottom: 11px;
+    }
+    .plate-bottom {
+      margin-top: 10px;
+    }
+    .plate-bottom button {
+      padding: 2px 6px;
+      color: #2449c1;
+      border: 0;
+      font-size: 20px;
+      line-height: 1.1;
+    }
+    #sampleInfo {
+      margin-right: auto;
+    }
+    .takeaway {
+      border-top: 1px solid #252d2b;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8%;
+      padding: 36px 0 48px;
+    }
+    .takeaway h2 {
+      font-size: clamp(32px, 3.1vw, 44px);
+      margin: 13px 0;
+    }
+    .takeaway p {
+      max-width: 55ch;
+    }
+    .plot {
+      align-self: center;
+    }
+    .plothead,
+    .estimate {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .plothead {
+      font:
+        12px Menlo,
+        monospace;
+      color: #525a55;
+      margin-bottom: 20px;
+    }
+    .estimate {
+      font-weight: 500;
+      font-size: 15px;
+    }
+    .estimate span {
+      font:
+        13px Menlo,
+        monospace;
+    }
+    .track {
+      height: 12px;
+      position: relative;
+      margin: 10px 0 20px;
+      background:
+        linear-gradient(
+          to right,
+          transparent 12.35%,
+          #777 12.35% 12.65%,
+          transparent 12.65%
+        ),
+        linear-gradient(#cdcec7, #cdcec7) center / 100% 1px no-repeat;
+    }
+    .interval {
+      position: absolute;
+      top: 5px;
+      height: 2px;
+      background: #2449c1;
+      box-shadow: 0 0 0 1px #faf9f5;
+    }
+    .point {
+      position: absolute;
+      top: 0;
+      width: 12px;
+      height: 12px;
+      background: #2449c1;
+      border-radius: 50%;
+      transform: translateX(-50%);
+    }
+    .ticks {
+      display: flex;
+      justify-content: space-between;
+      margin-top: -12px;
+      font:
+        11px Menlo,
+        monospace;
+      color: #626662;
+    }
+    #examples {
+      border-top: 1px solid;
+      padding: 25px 0;
+    }
+    #examples p {
+      max-width: 70ch;
+    }
+    #analysis {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    #analysis select {
+      max-width: 100%;
+    }
+    @media (max-width: 800px) {
+      header {
+        gap: 14px;
+        padding: 15px 0;
+      }
+      header a {
+        font-size: 13px;
+      }
+      header b {
+        font-size: 20px;
+      }
+      .intro,
+      .takeaway {
+        display: block;
+        margin: 28px 0;
+      }
+      .takeaway {
+        padding: 24px 0 0;
+      }
+      h1 {
+        font-size: clamp(51px, 12vw, 78px);
+        margin: 18px 0;
+      }
+      .intro p {
+        font-size: 17px;
+      }
+      .byline {
+        margin: 18px 0 30px;
+      }
+      .plate {
+        margin: auto;
+        max-width: 520px;
+      }
+      .plot {
+        margin-top: 26px;
+      }
+      .estimate span,
+      .plate-bottom,
+      .plate-top,
+      .plothead,
+      .kicker {
+        font-size: 11px;
+      }
+      .estimate {
+        font-size: 14px;
+      }
+      .plate-bottom {
+        gap: 2px;
+      }
+      #analysis {
+        gap: 10px;
+      }
+      .results p {
+        font-size: 15px;
+      }
+    }
   </style>
   <header>
     <b
@@ -240,16 +542,75 @@
           d="M2 14h20v20H2zM6 10h20v20H6zM10 6h20v20H10zM14 2h20v20H14z"
         /></svg
       >Receptive</b
-    ><small>Yiwen Chen　 /　 CIFAR-10</small
-    ><a id="studio" hidden href="/">Open studio ↗</a>
+    >
+    <a href="#examples">Experiment</a><a href="#results">Results</a
+    ><a href="#methods" id="methodLink">Methods</a>
+    <a id="studio" hidden href="/">Open studio ↗</a>
   </header>
   <main>
     <div class="intro">
-      <h1>What if we hide the<br />highlighted pixels?</h1>
+      <div>
+        <div class="kicker">CNN interpretability 　/　 CIFAR-10</div>
+        <h1>Which pixels<br /><i>matter?</i></h1>
+        <p>
+          Grad-CAM highlights regions that support a model’s prediction. If we
+          hide those pixels, does the model lose more accuracy than if we hide
+          the same shape somewhere else?
+        </p>
+        <div class="byline">
+          Yiwen Chen <a class="jump" href="#examples">Try the experiment ↓</a>
+        </div>
+      </div>
+      <div class="plate">
+        <div class="plate-top">
+          <span>Original</span><span id="mapLabel"></span>
+        </div>
+        <div class="compare">
+          <div class="rule"></div>
+          <input
+            aria-label="Reveal original image"
+            type="range"
+            id="wipe"
+            value="46"
+            min="0"
+            max="100"
+          />
+        </div>
+        <div class="plate-bottom">
+          <span id="sampleInfo" aria-live="polite"></span
+          ><button id="prev" aria-label="Previous sample">←</button
+          ><button id="next" aria-label="Next sample">→</button>
+        </div>
+      </div>
+    </div>
+    <div class="takeaway">
+      <div>
+        <div class="kicker">Finding　/　1,000 paired images</div>
+        <h2>Location mattered more for ResNet-20.</h2>
+        <p>
+          At 30% masking, ResNet-20 accuracy was 36.3% with the highlights
+          hidden and 65.5% after shifting the mask. The 29.2-point gap shrank to
+          0.2 points for VGG-11 BN, whose interval included zero.
+        </p>
+      </div>
+      <div class="plot">
+        <div class="plothead">
+          <span>Extra accuracy loss (pp)</span><span>95% bootstrap CI</span>
+        </div>
+        <div id="intervals"></div>
+        <div class="ticks">
+          <span>−5</span><span>0</span><span>5</span><span>10</span
+          ><span>15</span><span>20</span><span>25</span><span>30</span
+          ><span>35</span>
+        </div>
+      </div>
+    </div>
+    <div id="examples">
+      <small class="accent">01　/　SINGLE IMAGE</small>
+      <h2>Move the mask. Keep its size.</h2>
       <p>
-        I masked the pixels Grad-CAM ranked highest, then moved the same mask
-        elsewhere. Try changing the image or the amount hidden. Watch how the
-        model’s confidence in its original prediction changes.
+        Pick a sample and vary the masked area. Each score follows the class
+        predicted on the original image, even if the model changes its mind.
       </p>
     </div>
     <div class="row">
@@ -270,9 +631,18 @@
     </div>
     <div class="grid"></div>
     <div class="meta" id="caption"></div>
-    <section>
-      <small class="accent">ACROSS 1,000 TEST IMAGES</small>
+    <section id="results">
+      <small class="accent">02　/　ACROSS 1,000 TEST IMAGES</small>
       <h2>The choice of control changes the answer.</h2>
+      <div id="analysis">
+        <select id="metricModel" aria-label="Results model"></select
+        ><label
+          >Masked
+          <input type="range" id="metricAmount" min="0" max="5" /><output
+            id="metricLevel"
+          ></output
+        ></label>
+      </div>
       <div class="results">
         <div>
           <svg
@@ -302,7 +672,7 @@
         </div>
       </div>
     </section>
-    <details>
+    <details id="methods">
       <summary>How I ran the experiment</summary>
       <p>
         Both pretrained networks saw the same 1,000 test images sampled without
@@ -373,6 +743,65 @@
       $("nav").append(b);
     });
     const pct = (v) => (100 * v).toFixed(1);
+
+    $("#methodLink").onclick = () => ($("#methods").open = true);
+    $("#metricModel").innerHTML = $("#model").innerHTML;
+    for (const [key, name] of [
+      ["res20", "ResNet-20"],
+      ["vgg", "VGG-11 BN"],
+    ]) {
+      const [gap, lo, hi] = data[key].stats[1].gap[3],
+        pos = (v) => (v + 0.05) * 250;
+      $("#intervals").insertAdjacentHTML(
+        "beforeend",
+        `<div class="estimate">${name}<span>${pct(gap)} [${pct(lo)}, ${pct(hi)}]</span></div><div class="track"><div class="interval" style="left:${pos(lo)}%;width:${pos(hi) - pos(lo)}%"></div><div class="point" style="left:${pos(gap)}%"></div></div>`,
+      );
+    }
+    function showMap(s, target) {
+      const frame = $(".compare"),
+        original = picture(s),
+        overlay = picture(s),
+        ctx = overlay.getContext("2d");
+      const stops = [
+        [14, 13, 83],
+        [44, 49, 184],
+        [151, 38, 159],
+        [248, 70, 37],
+        [255, 190, 36],
+        [255, 251, 173],
+      ];
+      s.heat.forEach((v, i) => {
+        const t = v / 51,
+          j = Math.min(4, Math.floor(t)),
+          rgb = stops[j].map((c, k) =>
+            Math.round(c + (stops[j + 1][k] - c) * (t - j)),
+          );
+        ctx.fillStyle =
+          "rgba(" + rgb.join(",") + "," + (0.22 + (0.46 * v) / 255) + ")";
+        ctx.fillRect(i % 32, i >> 5, 1, 1);
+      });
+      frame.querySelectorAll("canvas").forEach((c) => c.remove());
+      frame.prepend(original, overlay);
+      $("#mapLabel").textContent =
+        $("#model").selectedOptions[0].text + " · Grad-CAM";
+      $("#sampleInfo").textContent =
+        "#" +
+        s.id +
+        " · " +
+        (s.y === s.target ? "Predicted " : labels[s.y] + " classified as ") +
+        target.toLowerCase() +
+        " · " +
+        pct(s.prob[0]) +
+        "%";
+    }
+    $("#prev").onclick = () => {
+      index = (index + 5) % 6;
+      draw();
+    };
+    $("#next").onclick = () => {
+      index = (index + 1) % 6;
+      draw();
+    };
     function draw() {
       const k = $("#model").value,
         m = data[k],
@@ -381,7 +810,10 @@
         u = +$("#control").value,
         a = m.stats[u],
         target = labels[s.target];
-      $("#level").textContent = n * 10 + "%";
+      showMap(s, target);
+      $("#metricModel").value = k;
+      $("#metricAmount").value = n;
+      $("#metricLevel").textContent = $("#level").textContent = n * 10 + "%";
       document
         .querySelectorAll("nav button")
         .forEach((b, i) => b.setAttribute("aria-pressed", String(i === index)));
@@ -488,8 +920,18 @@
           : "Random pixels can disrupt texture across the entire image.");
     }
     document
-      .querySelectorAll("select,input")
+      .querySelectorAll("#amount,#model,#control")
       .forEach((el) => (el.oninput = draw));
+    $("#metricModel").oninput = (e) => {
+      $("#model").value = e.target.value;
+      draw();
+    };
+    $("#metricAmount").oninput = (e) => {
+      $("#amount").value = e.target.value;
+      draw();
+    };
+    $("#wipe").oninput = (e) =>
+      $(".compare").style.setProperty("--cut", e.target.value + "%");
     let rows = [
       "model,control,masked_percent,cam_accuracy,control_accuracy,extra_loss,ci_low,ci_high",
     ];
