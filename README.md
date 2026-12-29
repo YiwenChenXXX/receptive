@@ -1,6 +1,6 @@
 # Receptive · A masking experiment in CNN interpretability
 
-**[Interactive study](docs/index.html)** (download and open in a browser) · [Experiment report](docs/report.md) · [Local studio](#local-demo)
+**[Live demo](https://yiwenchenxxx.github.io/receptive/)** · [Experiment report](docs/report.md) · [Offline HTML](docs/index.html) · [Local studio](#local-demo)
 
 I wanted to know whether a classifier depends on the pixels Grad-CAM highlights. My first comparison gave an unexpected result. Scattering a mask across the image hurt accuracy more than deleting the highlights. What happens if the mask keeps its shape and only changes location?
 
@@ -70,3 +70,7 @@ Each NPZ contains test indices (ids), ground truth (y) and probabilities (p) in 
 ## Provenance
 
 [CIFAR-10 binary dataset](https://www.cs.toronto.edu/~kriz/cifar.html) by Krizhevsky, Nair and Hinton. [Pretrained weights](https://github.com/chenyaofo/pytorch-cifar-models) by Yaofo Chen. scripts/prepare.py checks the downloaded files. Weights and full dataset archives are excluded. The study and screenshots include selected CIFAR-10 examples. Architectures use Torchvision building blocks. Attribution follows [Selvaraju et al., Grad-CAM](https://arxiv.org/abs/1610.02391).
+
+## Publishing the demo
+
+The public site serves `receptive/index.html` from the separate `YiwenChenXXX.github.io` repository. After regenerating the study, copy only `docs/index.html` to that path and push the portfolio change. Once Pages finishes deploying, run `npm run check:live` to compare the public response with this checkout and exercise the interactive controls in Chrome.

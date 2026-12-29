@@ -14,6 +14,7 @@
   "scripts": {
     "build": "vite build frontend --outDir ../dist --emptyOutDir && cp docs/index.html dist/study.html",
     "test": "node tests/smoke.mjs && node tests/preview.mjs",
-    "check": "tsc --noEmit --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 frontend/main.tsx frontend/styles.d.ts"
+    "check": "tsc --noEmit --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 frontend/main.tsx frontend/styles.d.ts",
+    "check:live": "node tests/preview.mjs --live"
   }
 }

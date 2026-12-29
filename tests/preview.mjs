@@ -1,6 +1,8 @@
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
+import { readFile } from "node:fs/promises";
+const live = process.argv.includes("--live");
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   const page = await browser.newPage({
@@ -8,7 +10,18 @@ try {
   });
   page.setDefaultTimeout(4000);
   page.on("pageerror", console.error);
-  await page.goto(pathToFileURL("docs/index.html").href);
+  if (live) {
+    const response = await page.goto(
+      "https://yiwenchenxxx.github.io/receptive/",
+    );
+    assert.equal(response.status(), 200);
+    assert.ok(
+      (await response.body()).equals(await readFile("docs/index.html")),
+      "Live page differs from docs/index.html",
+    );
+  } else {
+    await page.goto(pathToFileURL("docs/index.html").href);
+  }
   await page.locator("figure").first().waitFor();
   if (process.env.SCREENSHOTS)
     await page.screenshot({ path: "docs/images/Study.png", fullPage: true });
@@ -50,10 +63,12 @@ try {
   const dl = page.waitForEvent("download");
   await page.click("#csv");
   assert.equal((await dl).suggestedFilename(), "receptive-accuracy.csv");
-  await page.goto("http://127.0.0.1:8765/");
-  await page.click('a[href="/study.html"]');
-  await page.click("#studio");
-  await page.locator(".maps button").first().waitFor();
+  if (!live) {
+    await page.goto("http://127.0.0.1:8765/");
+    await page.click('a[href="/study.html"]');
+    await page.click("#studio");
+    await page.locator(".maps button").first().waitFor();
+  }
   console.log("Study tests passed");
 } finally {
   await browser.close();
