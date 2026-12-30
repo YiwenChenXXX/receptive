@@ -2,6 +2,8 @@
 
 [Interactive study](https://yiwenchenxxx.github.io/receptive/) · [Research report](docs/report.md) · [Saved predictions](results/)
 
+Receptive is a tool I built to inspect how convolutional neural networks classify images. The local studio shows feature maps layer by layer. The web study lets you compare a heatmap with what happens when you hide parts of the image.
+
 Does hiding the regions highlighted by Grad-CAM hurt a classifier more than hiding equally large regions elsewhere? I tested two pretrained networks on the same 1,000 CIFAR-10 images.
 
 The first control scattered pixels across each image. It reduced accuracy more than Grad-CAM masking did. To separate location from the pattern of missing pixels, I added a circularly shifted version of each mask.

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="canonical" href="https://yiwenchenxxx.github.io/receptive/" />
-    <title>Testing Grad-CAM on CIFAR-10 · Yiwen Chen</title>
+    <title>Receptive · Exploring image classifiers with Yiwen Chen</title>
     <style>
       * {
         box-sizing: border-box;
@@ -114,6 +114,14 @@
         font: 21px/1.45 Georgia;
         max-width: 66ch;
         margin: 0;
+      }
+      .lead p + p {
+        margin-top: 12px;
+      }
+      .guide {
+        font-size: 15px;
+        color: var(--muted);
+        max-width: none;
       }
       address {
         font: var(--mono);
@@ -352,6 +360,12 @@
           padding: 0;
           margin-top: 12px;
         }
+        address {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 2px 15px;
+          align-items: baseline;
+        }
         address br {
           display: none;
         }
@@ -422,19 +436,35 @@
       ><a id="studio" hidden href="/">Open studio</a>
     </header>
     <main>
-      <h1>
-        Testing <span style="white-space: nowrap">Grad-CAM</span> on
-        <span style="white-space: nowrap">CIFAR-10</span>
-      </h1>
+      <h1>How image classifiers make predictions</h1>
       <div class="lead">
-        <p>
-          Grad-CAM highlights regions that support a prediction. In my first
-          test, both networks lost more accuracy when I hid random pixels
-          than when I hid the highlights. Was the location of the mask
-          responsible, or its shape?
-        </p>
-        <address><b>Yiwen Chen</b><br />1,000 test images</address>
+        <div>
+          <p>
+            I built Receptive to follow an image through a convolutional neural
+            network (CNN). It began with a white line on a
+            <a
+              href="https://github.com/YiwenChenXXX/receptive/blob/15d0e74fa09ff1141465f0d0ea0135400a964dcd/index.html"
+              >5 × 5 pixel grid</a
+            >. Now I can inspect each layer and test which parts of a photo
+            affect the prediction.
+          </p>
+          <p>
+            Here’s one test. ResNet-20 gives the first photo an 85.8% score for
+            “horse.” Its Grad-CAM heatmap highlights the horse’s head. What
+            happens to that score if I cover those pixels instead of an equally
+            large area elsewhere?
+          </p>
+        </div>
+        <address>
+          <b>Yiwen Chen</b><br /><span>Independent project</span><br /><span
+            >ResNet-20 &amp; VGG-11 BN</span
+          ><br /><span>1,000 CIFAR-10 images</span>
+        </address>
       </div>
+      <p class="guide">
+        Drag the divider to compare the photo with its heatmap. Change the
+        masked area to see how the score changes for the same image.
+      </p>
       <div class="row">
         <nav aria-label="Test images"></nav>
         <label
@@ -487,13 +517,19 @@
         ><button id="next" aria-label="Next sample">→</button>
       </div>
       <p class="caption">
-        <b>Fig. 1</b>　Drag the divider on the first image to see the heatmap.
-        <span id="caption"></span> Scores track the original prediction even if
-        the model changes its mind.
+        <b>Fig. 1</b>　These six examples use saved predictions from two
+        pretrained networks. <span id="caption"></span> Scores track the
+        original prediction even if the model changes its mind.
       </p>
       <section class="columns">
         <div>
           <h2>Why I added a second control</h2>
+          <p>
+            I ran the same test on 1,000 images from CIFAR-10. For each one I
+            compared two ways of hiding pixels. One covered the regions Grad-CAM
+            ranked highest. The other scattered the same number of hidden pixels
+            at random.
+          </p>
           <p>
             At 30% masking, ResNet-20 got 36.3% of the images right when I
             covered the highlights. With random pixels it got just 21.2% right.
