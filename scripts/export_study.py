@@ -72,13 +72,24 @@ for key in ["res20", "vgg"]:
             )
     stats = json.loads(Path("results/results.json").read_text())[key]
     assert len(stats["cases"]) == 1000
+    correct = run["p"].argmax(2) == run["y"][:, None]
+    pairs = []
+    for start in (6, 11):
+        cam = correct[:, :6]
+        control = correct[:, [0, *range(start, start + 5)]]
+        counts = np.stack(((control & ~cam).sum(0), (cam & ~control).sum(0)), axis=1)
+        pairs.append(counts.tolist())
     study[key] = dict(
+        pairs=pairs,
         samples=sorted(samples, key=lambda s: ids.index(s["id"])),
         stats=[stats["accuracy"], stats["shiftAcc"]],
     )
-Path("docs").mkdir(exist_ok=True)
-Path("docs/index.html").write_text(
-    Path("frontend/study.template.html")
-    .read_text()
-    .replace("STUDY_DATA", json.dumps(study))
-)
+# Keep the page usable offline while updating only its embedded data.
+page = Path("docs/index.html")
+html = page.read_text()
+marker = '<script type="application/json" id="study-data">'
+assert html.count(marker) == 1
+start = html.index(marker) + len(marker)
+end = html.index("</script>", start)
+payload = json.dumps(study, separators=(",", ":"), allow_nan=False)
+page.write_text(html[:start] + payload + html[end:])
